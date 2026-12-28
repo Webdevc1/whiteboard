@@ -1,0 +1,4 @@
+node_modules/
+android/whiteboard.keystore
+# builds and logs stay off GitHub
+*.apk

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Whiteboard</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.png">
+</head>
+<body>
+<main id="board"><canvas id="base"></canvas><canvas id="top" aria-label="The board"></canvas><p id="empty" hidden></p><textarea id="writing" hidden spellcheck="false" aria-label="Text"></textarea></main>
+<header id="head">
+  <button id="openLib" class="icon" title="All boards"></button>
+  <input id="name" aria-label="Name of this board" placeholder="Name this board" spellcheck="false" autocomplete="off">
+  <span id="gap"></span>
+  <button id="undo" class="icon" title="Undo (Ctrl+Z)"></button>
+  <button id="redo" class="icon" title="Redo (Ctrl+Y)"></button>
+  <button id="present" class="icon wide" title="Present the frames"></button>
+  <button id="replay" class="icon wide" title="Timelapse of this board"></button>
+  <button id="link" title="The other device"><i></i><span></span></button>
+  <button id="more" class="icon" title="More"></button>
+</header>
+<nav id="rack" aria-label="Tools"></nav>
+<div id="strip" role="toolbar" aria-label="Options"></div>
+<div id="zoom"><button id="zOut" class="icon" title="Zoom out"></button><button id="zNow" title="Show everything (Shift+1)">100%</button><button id="zIn" class="icon" title="Zoom in"></button></div>
+<div id="show" hidden><button id="showBack" class="icon" title="Previous frame"></button><span></span><button id="showNext" class="icon" title="Next frame"></button><button id="showEnd">Stop presenting</button></div>
+<div id="pop" hidden></div>
+<section id="lib" hidden></section>
+<section id="film" hidden></section>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<input id="pickImage" type="file" accept="image/*" hidden>
+<script type="module" src="app.js"></script>
+</body>
+</html>

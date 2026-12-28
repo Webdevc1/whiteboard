@@ -1,0 +1,27 @@
+const P = {
+  boards: '<rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/>',
+  undo: '<path d="M8 5 4 9l4 4"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>', redo: '<path d="m16 5 4 4-4 4"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/>',
+  present: '<rect x="3" y="4" width="18" height="12" rx="1"/><path d="m10 7.5 5 2.5-5 2.5z"/><path d="M8 20h8"/>', film: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  more: '<g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></g>',
+  plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', left: '<path d="m15 5-7 7 7 7"/>', right: '<path d="m9 5 7 7-7 7"/>', close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  select: '<path d="M6 3.5 19 12l-6 1.4L10 20z"/>', hand: '<path d="M7 12V6.5a1.5 1.5 0 0 1 3 0V11m0-5.5a1.5 1.5 0 0 1 3 0V11m0-4.5a1.5 1.5 0 0 1 3 0V12m0-3a1.5 1.5 0 0 1 3 0v5a7 7 0 0 1-7 7c-3 0-4.300-1.300-6-4l-2.300-3.600a1.500 1.500 0 0 1 2.500-1.700L7 13.500"/>',
+  shape: '<rect x="3" y="3.500" width="11" height="10" rx="1"/><circle cx="15.500" cy="15.500" r="5.500"/>', line: '<path d="M4 20 19 5"/><path d="M11 4.500h8.500V13"/>', note: '<path d="M4 4h16v10l-6 6H4z"/><path d="M20 14h-6v6"/>', text: '<path d="M5 7V5h14v2M12 5v14M9 19h6"/>',
+  laser: '<path d="m4 20 8-8"/><path d="M15 3v3M21 9h-3M19.500 4.500l-2.500 2.500M10 5l1.500 1.500M19 14l-1.500-1.500"/>', insert: '<path d="M12 5v14M5 12h14"/>',
+  code: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/>', math: '<path d="M18 7V5H6l6 7-6 7h12v-2"/>', image: '<rect x="3" y="4" width="18" height="16" rx="1.500"/><circle cx="8.500" cy="9.500" r="1.500"/><path d="m4 18 5.500-5 3.500 3 3-2.500 4.500 4"/>', frame: '<path d="M7 2v20M17 2v20M2 7h20M2 17h20"/>',
+  bin: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="1.500"/><path d="M16 8V4H4v12h4"/>', edit: '<path d="M4 20h4L20 8l-4-4L4 16z"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="1.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  solid: '<rect x="4" y="5" width="16" height="14" rx="2" fill="currentColor" fill-opacity=".45"/>', hollow: '<rect x="4" y="5" width="16" height="14" rx="2"/>', dashed: '<path d="M3 12h4M10 12h4M17 12h4"/>',
+  straight: '<path d="M4 19 20 5"/>', curve: '<path d="M4 19c9 0 7-14 16-14"/>', elbow: '<path d="M4 19h8V5h8"/>', both: '<path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/>', one: '<path d="M4 12h16M16 8l4 4-4 4"/>', none: '<path d="M4 12h16"/>',
+  play: '<path d="M7 4.500v15l12-7.500z" fill="currentColor"/>', pause: '<path d="M8 5v14M16 5v14" stroke-width="3.500"/>',
+  rect: '<rect x="3" y="6" width="18" height="12"/>', round: '<rect x="3" y="6" width="18" height="12" rx="4"/>', ellipse: '<ellipse cx="12" cy="12" rx="9" ry="7"/>', diamond: '<path d="m12 3 9 9-9 9-9-9z"/>', tri: '<path d="M12 4 21 20H3z"/>', hex: '<path d="M7 5h10l4 7-4 7H7l-4-7z"/>',
+  cyl: '<ellipse cx="12" cy="6" rx="7" ry="2.500"/><path d="M5 6v12c0 1.400 3 2.500 7 2.500s7-1.100 7-2.500V6"/>', queue: '<path d="M6 6h12c1.500 0 2.500 2.700 2.500 6s-1 6-2.500 6H6c-1.500 0-2.500-2.700-2.500-6S4.500 6 6 6z"/><path d="M18 6c-1.500 0-2.500 2.700-2.500 6s1 6 2.500 6"/>', cloud: '<path d="M7 18.500a4 4 0 0 1-.500-8A5.500 5.500 0 0 1 17 9.500a4.500 4.500 0 0 1 .500 9z"/>', person: '<circle cx="12" cy="7.500" r="3.500"/><path d="M5 20c0-9 14-9 14 0z"/>',
+  obs: '<circle cx="12" cy="12" r="2.5"/><path d="M7.500 7.500a6.500 6.500 0 0 0 0 9M16.500 7.500a6.500 6.500 0 0 1 0 9M4.500 4.500a10.500 10.500 0 0 0 0 15M19.500 4.500a10.500 10.500 0 0 1 0 15"/>', fit: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>', hide: '<path d="M4 4l16 16M10 6.300A9 9 0 0 1 12 6c5 0 8 4 9 6-.400.800-1.200 2-2.400 3.200M6.500 8C4.600 9.300 3.500 11 3 12c1 2 4 6 9 6 1.400 0 2.600-.300 3.700-.800"/>', keys: '<rect x="3" y="6" width="18" height="12" rx="1.500"/><path d="M7 10h.010M11 10h.010M15 10h.010M8 14h8"/>', page: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',
+  group: '<path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3"/><rect x="8" y="8" width="8" height="8"/>', front: '<rect x="8" y="8" width="12" height="12" fill="currentColor" fill-opacity=".450"/><path d="M8 14H4V4h10v4"/>', back: '<rect x="4" y="4" width="11" height="11"/><path d="M15 9h5v11H9v-5"/>',
+  tidy: '<path d="M4 17c2-9 5-12 7-9"/><rect x="11" y="11" width="9" height="9"/><path d="M8 3v3M5 5l1.500 1.500"/>', cut: '<path d="M3 12h6M15 12h6"/><circle cx="12" cy="12" r="3"/>', whole: '<path d="M3 12c4-8 6 8 10 0s5 0 8 0"/>',
+};
+export const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${P[n] || ''}</svg>`;
+const body = (top, mid, tip) => `<svg viewBox="0 0 34 112" aria-hidden="true">${tip}<path d="M7 34h20v78H7z" fill="${top}"/><path d="M7 34h6v78H7z" fill="#ffffff2e"/>${mid}</svg>`;
+export const PENS = {
+  pen: body('#cfe3e4', '<path d="M7 58h20v7H7z" fill="var(--c)"/>', '<path d="m9 34 6-23h4l6 23z" fill="#8fb4b9"/><path d="m14.200 14 1.300-8h3l1.300 8z" fill="var(--c)"/>'),
+  hl: body('var(--c)', '<path d="M7 58h20v54H7z" fill="#0c2a33" fill-opacity=".220"/>', '<path d="M8.500 34 11 20h12l2.500 14z" fill="#e8f4f3"/><path d="M12 20V11l10-4v13z" fill="var(--c)"/>'),
+  eraser: body('#3d7a88', '', '<path d="M7 34V15a7 7 0 0 1 7-7h6a7 7 0 0 1 7 7v19z" fill="#ffb3c0"/><path d="M7 34V15a7 7 0 0 1 6-6.900V34z" fill="#ffffff40"/>'),
+};

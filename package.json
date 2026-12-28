@@ -1,0 +1,10 @@
+{
+  "name": "whiteboard",
+  "version": "1.0.0",
+  "description": "An endless whiteboard for your laptop and your phone, drawing together live",
+  "main": "main.js",
+  "type": "module",
+  "private": true,
+  "scripts": { "start": "electron .", "test": "node --test --test-force-exit" },
+  "devDependencies": { "electron": "45.8.2" }
+}

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Whiteboard for OBS</title>
+<style>@font-face{font-family:Atkinson;src:url(lib/atkinson.woff2);font-weight:200 800}@font-face{font-family:BoardMono;src:url(lib/mono.woff2)}html,body{margin:0;height:100%;overflow:hidden;background:transparent}#b,canvas{position:absolute;inset:0;width:100%;height:100%}</style></head>
+<body><div id="b"><canvas id="base"></canvas><canvas id="top"></canvas></div>
+<script type="module">
+// Shows the board you have open on the laptop, always where you are looking. ?see-through leaves the paper out, so only your drawing lies over the game or the code.
+import { Engine } from './engine.js'; import { Board } from './model.js'; import { fontsReady, onLoaded, themeOf } from './draw.js';
+await fontsReady();
+const clear = location.search.includes('see-through'), e = new Engine(base, document.getElementById('top'), { ops() { } }, { clear }); e.readOnly = true; e.bare = true; onLoaded(() => e.refresh()); let rect = null;
+const place = () => rect && e.board && e.showRect(rect); new ResizeObserver(place).observe(document.getElementById('b'));
+const src = new EventSource('live');
+src.onmessage = m => { m = JSON.parse(m.data);
+  if (m.k === 'board') { const b = new Board(m.id); m.ops.forEach(o => b.apply(o)); e.open(b, e.cam); place(); }
+  else if (m.k === 'ops') e.received(m.ops);
+  else if (m.a === 'cam') { rect = m.r; place(); }
+  else if (m.a !== 'pen') e.heard({ ...m, name: '' }); };
+</script></body></html>

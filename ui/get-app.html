@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Whiteboard for your phone</title>
+<style>@font-face{font-family:Atkinson;src:url(font.woff2);font-weight:200 800}*{box-sizing:border-box}body{margin:0;background:#08262f;color:#e8f4f3;font:450 17px/1.5 Atkinson,sans-serif;padding:36px 22px 60px;max-width:560px}h1{font-size:32px;line-height:1.1;margin:0 0 30px;letter-spacing:-.015em}h2{font-size:20px;margin:0 0 4px}p{margin:0 0 14px;color:#9cc0c4}section{margin-bottom:36px}a{display:block;text-align:center;padding:15px;border-radius:8px;background:#2aeefb;color:#04232b;font-weight:700;text-decoration:none}#c{background:#e8f4f3}a[hidden]{display:none}</style></head>
+<body><h1>Whiteboard on this phone</h1>
+<section><h2>1. Get the app</h2><p>Chrome may warn about the download, because it comes from your laptop and not from the Play Store. Choose to keep it, open it, and allow Chrome to install apps if Android asks.</p><a href="Whiteboard.apk" download>Download the app</a></section>
+<section><h2>2. Connect it to your laptop</h2><p id="t">When the app is installed, come back to this page and press this.</p><a id="c" hidden>Connect this phone</a></section>
+<script>
+const key = location.hash.slice(1), a = document.getElementById('c'), t = document.getElementById('t');
+if (!/^[\w-]{43}$/.test(key)) t.textContent = 'The key is missing from this address. Scan the QR code on your laptop again.';
+else fetch('info').then(r => r.json()).then(i => { if (!i.h.includes(location.hostname)) i.h.unshift(location.hostname); const d = btoa(unescape(encodeURIComponent(JSON.stringify({ ...i, k: key })))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, ''); a.href = `intent://pair?d=${d}#Intent;scheme=the5seas-whiteboard;package=com.the5seas.whiteboard;end`; a.hidden = false; }).catch(() => t.textContent = 'Your laptop did not answer. Keep "Connect a phone" open there, then reload this page.');
+</script></body></html>
